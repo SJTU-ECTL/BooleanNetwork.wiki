@@ -25,3 +25,4 @@ A concept that is tightly related to handles is the concept of *pool*s. It might
 - `iterator`s only make sense within the objects where they are created. If you have two `std::vector<int>`s named `v1` and `v2`. Calls like `v2.remove(v1.begin())` and `v2.remove(v1.begin())` will not make any sense, although the code **WILL** actually compile. Here `v1`'s iterators (handles) are tied to `v1` (the pool), and the same for `v2`.
 
 ## Referential Objects
+Please refer to [[Key Concepts: Referential Objects|Key Concepts: Referential Objects]]
