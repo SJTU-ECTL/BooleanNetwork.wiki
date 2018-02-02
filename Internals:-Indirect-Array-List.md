@@ -12,4 +12,16 @@ An `IndirectArrayList` is a list, implemented in terms of an array, storing poin
 - Example usage: `indirect_array_list_example.cpp`
 
 # Key Concepts
+## Handles and Pools
+The very first concept is that of `Handle`. Handles are very much like unique identifiers. They themselves does not contain any information, but they can lead you to the objects. Typical examples of handles are:
 
+- The `FILE*` object returned by C library call `fopen()`. You almost never poke into the returned `FILE*` structure. In fact, the C standard library has no requirement on what exactly should be pointed by `FILE*`. All you do is passing this around. Here `FILE*` is like a name of the actual file or an identifier of the actual file. You can access the actual underlying file using this handle.
+- The file descriptors returned by Unix system call `open()`. File descriptors are just integers. They are nothing more than integers, but by passing these integers around you can access the actual files with system calls. You don't need to know how the system maps integers to the actual files. 
+- In this sense, broadly speaking all pointers are handles. By dereferencing the pointer you can access the actual object.
+- A final example is `iterator`. Remember that iterator is there to mimic the behavior of pointers. 
+
+A concept that is tightly related to handles is the concept of *pool*s. It might not be obvious, but sometimes the handle can only uniquely identifies the object *within a certain range*. This range is called a *pool*. Examples are:
+- File descriptors are only valid within the process that requests them. File descriptors in one process are meaningless in another process. It could refer to the same file (for example file descriptor 2 both refer to `stderr`, which is usually the terminal), or different file, or just no file at all. In this sense, every process maintains its own pool of files, and a file descriptor(handle) only makes sense within that pool.
+- `iterator`s only make sense within the objects where they are created. If you have two `std::vector<int>`s named `v1` and `v2`. Calls like `v2.remove(v1.begin())` and `v2.remove(v1.begin())` will not make any sense, although the code **WILL** actually compile. Here `v1`'s iterators (handles) are tied to `v1` (the pool), and the same for `v2`.
+
+## Referential Objects
