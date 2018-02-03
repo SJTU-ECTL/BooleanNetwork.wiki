@@ -24,7 +24,7 @@ We strongly believe in this very famous quote. Our library does not aim for extr
 
 # Development Key Concepts
 These are important concepts / design choices for developing this library. Users are not required to understand this section. However in order to develop this library, one must be crystal clear with these core design choices. 
-- [[Key Concepts: Referential Objects|Key Concepts: Referential Objects]]
+- [[Key Concepts: Referential Typed Objects|Key Concepts: Referential Typed Objects]]
 - [[Key Concepts: Generators|Key Concepts: Generators]]
 
 # Internals
