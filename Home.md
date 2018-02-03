@@ -25,6 +25,7 @@ We strongly believe in this very famous quote. Our library does not aim for extr
 # Development Key Concepts
 These are important concepts / design choices for developing this library. Users are not required to understand this section. However in order to develop this library, one must be crystal clear with these core design choices. 
 - [[Key Concepts: Referential Objects|Key Concepts: Referential Objects]]
+- [[Key Concepts: Generators|Key Concepts: Generators]]
 
 # Internals
 This place indexes files that explain the internal workings of the library. This is mainly for development purposes. It aims to help developers to extend the functionality of the library, help testers to write tests for the library it selves, and for Instructors to check the development progress. It also documents some of the thoughts and design choices of the library developer.
