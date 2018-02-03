@@ -1,0 +1,1 @@
+*Generator*s is a special type of iterators. It is a concepts borrowed from Python.
