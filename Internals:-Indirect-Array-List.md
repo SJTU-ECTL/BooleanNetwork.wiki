@@ -35,4 +35,4 @@ Locators are implemented as class templates. The user could choose either to spe
 Locators should always return references, const references, or referential objects (see [[Key Concepts: Referential Typed Objects|Key Concepts: Referential Typed Objects]]). 
 
 ## Referential Objects
-Please refer to [[Key Concepts: Referential Objects|Key Concepts: Referential Objects]]
+Please refer to [[Key Concepts: Referential Typed Objects|Key Concepts: Referential Typed Objects]]
